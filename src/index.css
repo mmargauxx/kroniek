@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+
+:root {
+  --canvas: #F6F1EA;
+  --surface: #EDE5DA;
+  --ink: #162E2D;
+  --ink-muted: #4A5E5D;
+  --petrol: #164645;
+  --petrol-deep: #0F3534;
+  --accent: #9A7542;
+  --accent-text: #7D5C2E;
+  --accent-light: #D1B182;
+  --line: rgba(22, 46, 45, 0.14);
+  --line-light: rgba(246, 241, 234, 0.18);
+  --ease-kroniek: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtiele papierkorrel op vaste laag zonder scrolling-repaint */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* SVG-masker zodat het logo currentColor volgt */
+.logo-mask {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-image: url('./assets/logo-kroniek-mask.svg');
+  mask-image: url('./assets/logo-kroniek-mask.svg');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Hero CSS-animatie: start direct zonder op JS te wachten */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: heroRise 1.15s var(--ease-kroniek) both;
+}
+
+.hero-rise-delay-1 {
+  animation: heroRise 1.2s var(--ease-kroniek) 120ms both;
+}
+
+.hero-rise-delay-2 {
+  animation: heroRise 1.25s var(--ease-kroniek) 240ms both;
+}
+
+.hero-rise-delay-3 {
+  animation: heroRise 1.3s var(--ease-kroniek) 360ms both;
+}
+
+/* Scroll-reveals enkel actief met JS (inhoud zonder JS blijft zichtbaar) */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.2s var(--ease-kroniek),
+    transform 1.2s var(--ease-kroniek);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .reveal-delay-1 {
+  transition-delay: 140ms;
+}
+
+.js-ready .reveal-delay-2 {
+  transition-delay: 260ms;
+}
+
+/* Standaard hover-beweging op knoppen en afbeeldingen (500-700 ms) */
+.kroniek-transition {
+  transition:
+    color 550ms var(--ease-kroniek),
+    background-color 550ms var(--ease-kroniek),
+    border-color 550ms var(--ease-kroniek),
+    transform 600ms var(--ease-kroniek),
+    opacity 550ms var(--ease-kroniek);
+}
+
+.kroniek-photo-zoom {
+  transition: transform 700ms var(--ease-kroniek);
+}
+
+.group:hover .kroniek-photo-zoom {
+  transform: scale(1.03);
+}
+
+/* Menu-tabpanelen: zonder JS blijven alle drie de menu's leesbaar */
+.js-ready .menu-panel-inactive {
+  display: none;
+}
+
+.menu-panel-divider {
+  border-top: 1px solid var(--line);
+  margin-top: 2.5rem;
+}
+
+.js-ready .menu-panel-divider {
+  border-top: 0;
+  margin-top: 0;
+}
+
+/* Art Deco accentlijn */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-rise,
+  .hero-rise-delay-1,
+  .hero-rise-delay-2,
+  .hero-rise-delay-3 {
+    animation: none !important;
+  }
+
+  .js-ready .reveal,
+  .js-ready .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kroniek-transition,
+  .kroniek-photo-zoom {
+    transition: none !important;
+  }
+
+  .group:hover .kroniek-photo-zoom {
+    transform: none !important;
+  }
+}
